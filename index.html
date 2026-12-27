@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍💡ETHIO IDEAS</title>
+<style>
+:root{--bg:#000000;--panel:#89d3d3;--panel2:#b1b8c2;--teal:#14dfc7;--gold:#ffd166;--text:#ffffff;--muted:#b8c9dc;--line:#294562}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;
+  background:rgb(190, 10, 190))(209, 9, 209):var(--text);font-family:Arial,"Noto Sans Ethiopic",sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:(220, 227, 225, 0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.6px;font-size:1.12rem;color:var(--teal)}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;transition:.2s}s
+nav button{background:transparent;color:var(--muted);padding:8px 10px}
+nav button:hover,nav button.active{background:var(--panel2);color:var(--teal)}
+.lang{background:var(--teal);color:#1a1d1d}
+main{max-width:1150px;margin:auto;padding:24px 18px 60px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+ fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{padding:44px 28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(125deg,rgba(239, 246, 246, 0.95),rgba(217, 221, 227, 0.96));display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:1.8px;font-size:.82rem}
+h1{font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.08;margin:10px 0 16px}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 8px}
+h3{margin:8px 0}
+p{color:var(--muted);margin-top:6px}
+.hero-art{font-size:clamp(4rem,10vw,7rem);text-align:center;filter:drop-shadow(0 10px 22px #0008)}
+.btn-primary{background:var(--teal);color:#81097b}
+.btn-secondary{background:#9c0779;color:var(--text);border:1px solid #96218f}
+.btn:hover,button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.section-head{margin:32px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,var(--panel),#0c1d32);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card .icon{font-size:2rem}
+.tag{display:inline-block;color:var(--teal);font-size:.78rem;font-weight:800;background:#123d4a;padding:4px 9px;border-radius:20px;margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{padding:15px;background:#246fc5;border:1px solid var(--line);border-radius:14px;text-align:center}
+.stat strong{display:block;color:var(--gold);font-size:1.45rem}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:18px;margin-top:16px}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #355371;border-radius:10px;background:#eef2f6;color:var(--text);font:inherit}
+textarea{min-height:120px;resize:vertical}
+input[type=range]{padding:0;accent-color:var(--teal)}
+.output{padding:12px;border-radius:12px;background:#092f3a;border:1px solid #1b6870;margin-top:12px;color:#dffefa}
+.question{font-size:1.05rem;font-weight:800;color:var(--text)
+color(srgb red green blue)}
+.answers{display:grid;gap:9px;margin:12px 0}
+.answer{background:#2769b9;color:var(--text);text-align:left;border:1px solid #000000ff}
+.answer.correct{background:#10c88e;border-color:#45d49d}
+.answer.wrong{background:#be2549;border-color:#cd60a5}
+.small{font-size:.9rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);text-align:center;padding:22px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+.game-wrap{margin-top:18px;background:#3376b8;border:1px solid var(--line);border-radius:18px;padding:18px}
+#gameCanvas{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:4/3;margin:12px auto;background:#06111f;border:2px solid #2a6070;border-radius:12px;touch-action:manipulation}
+.game-hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--gold);font-weight:800}
+.game-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.game-controls button{min-width:76px;font-size:1.05rem}
+
+(max-width:800px){.hero{grid-template-columns:1fr;padding:28px 20px}.hero-art{order:-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+(max-width:540px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.topbar{justify-content:center}.brand{width:100%;text-align:center}nav{justify-content:center}}
+body{
+  background: rgba(0, 4, 45, 0.791)!
+  important;
+}
+.page,
+.card,
+.panel,
+section{
+  background: rgba(255, 255, 251, 0.929)!
+  important;
+  color:;
+  text color: white; !imortant;
+  
+  
+  
+  
+
+
+}
+img{
+  width: 250px!important;
+  height: 250px!important;
+}
+
+
+.teacher-tools{margin-top:18px;padding:18px;border:1px solid var(--line, #b8c7d6);border-radius:16px;background:rgba(20,45,70,.06)}
+.teacher-form{display:grid;gap:10px;margin-top:12px}
+.teacher-form input,.teacher-form textarea,.teacher-form select{width:100%;padding:11px;border:1px solid #9aaabd;border-radius:9px;font:inherit;background:#fff;color:#172033}
+.teacher-form textarea{min-height:70px;resize:vertical}
+.teacher-question{padding:12px;margin:9px 0;border:1px solid #b8c7d6;border-radius:12px;background:rgba(255,255,255,.65)}
+.teacher-question .actions{margin-top:8px}
+.teacher-hint{font-size:.9rem;opacity:.8}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand"> <span>🌍💡ETHIO IDEAS</span></div>
+    <nav aria-label="Main navigation">
+      <button class="active" data-page="home" data-i18n="navHome">Home🏡</button>
+      <button data-page="subjects" data-i18n="navSubjects">Explore🔎</button>
+      <button data-page="projects" data-i18n="navProjects">Calculator🧮</button>
+      <button data-page="quiz" data-i18n="navQuiz">Quiz❔</button>
+      <button data-page="ideas" data-i18n="navIdeas">My Ideas🧠</button>
+      <button data-page="library">Book Library📚</button>
+      <button data-page="ethiopia">Learn About Ethiopia</button>
+    </nav>
+    <button class="lang" id="langBtn" aria-label="Switch language">አማርኛ</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Imagine • Build • Improve</div>
+      <h1 data-i18n="heroTitle">Ideas today.<br><em>Better tomorrow.</em></h1>
+      <p data-i18n="heroText">Explore practical technology, protect our environment, and discover simple projects that can make a difference in Ethiopia.</p>
+      <div class="actions">
+        <button class="btn btn-primary" data-go="subjects" data-i18n="exploreBtn">Explore topics →</button>
+        <button class="btn btn-secondary" data-go="projects" data-i18n="projectBtn">Try a simulator</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>🌱</strong><span data-i18n="stat1">Care for Earth</span></div>
+        <div class="stat"><strong>☀️</strong><span data-i18n="stat2">Use clean energy</span></div>
+        <div class="stat"><strong>💡</strong><span data-i18n="stat3">Create new ideas</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><br>💻 ♻️🏞️🌿☀️💡</div>
+  </div>
+  <div class="section-head"><h2 data-i18n="featuredTitle">Featured learning areas</h2><p data-i18n="featuredText">Learn by exploring, testing, and making.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">💻</div><h3 data-i18n="computerTitle">Computer Technology;</h3><p data-i18n="computerText">Understand websites, coding, data, and how digital tools solve problems.</p><span class="tag" data-i18n="tagDigital">Digital skills</span></article>
+    <article class="card"><div class="icon">☀️</div><h3 data-i18n="solarTitle">Solar Energy</h3><p data-i18n="solarText">See how sunlight can be converted into useful electricity.</p><span class="tag" data-i18n="tagClean">Clean energy</span></article>
+    <article class="card"><div class="icon">🌿</div><h3 data-i18n="environmentTitle">Environmental Protection</h3><p data-i18n="environmentText">Explore ways to reduce waste, save water, and care for nature.</p><span class="tag" data-i18n="tagPlanet">Protect our planet</span></article>
+  </div>
+</section>
+
+<section id="subjects" class="page">
+  <div class="section-head"><div class="eyebrow" data-i18n="exploreEyebrow">Explore the world</div><h2 data-i18n="subjectsHeading">Ideas that can help our communities</h2><p data-i18n="subjectsIntro">Choose a topic and think about how you could use it in your school or neighborhood.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">💻</div><h3 data-i18n="computerTitle">Computer Technology</h3><p data-i18n="computerLong">Coding can create websites, useful apps, digital art, and tools for learning. Start with a simple webpage and improve it step by step.</p><span class="tag" data-i18n="tagDigital">Digital skills</span></article>
+    <article class="card"><div class="icon">🌳</div><h3 data-i18n="environmentTitle">Environmental Protection</h3><p data-i18n="environmentLong">Plant native trees, keep waterways clean, sort rubbish, and reuse items instead of throwing them away.</p><span class="tag" data-i18n="tagPlanet">Protect our planet</span></article>
+    <article class="card"><div class="icon">☀️</div><h3 data-i18n="solarTitle">Solar Energy</h3><p data-i18n="solarLong">Solar panels use sunlight to generate electricity. Solar power can support lighting, phone charging, and other energy needs.</p><span class="tag" data-i18n="tagClean">Clean energy</span></article>
+    <article class="card"><div class="icon">🌾</div><h3 data-i18n="farmTitle">Smart Agriculture</h3><p data-i18n="farmLong">Check soil moisture, water plants when needed, use compost, and observe how weather affects crops.</p><span class="tag" data-i18n="tagFood">Food and farming</span></article>
+    <article class="card"><div class="icon">💧</div><h3 data-i18n="waterTitle">Water Conservation</h3><p data-i18n="waterLong">Fix leaks, collect rainwater safely, and use only the water needed for washing and gardening.</p><span class="tag" data-i18n="tagWater">Save water</span></article>
+    <article class="card"><div class="icon">♻️</div><h3 data-i18n="recycleTitle">Recycling and Reuse</h3><p data-i18n="recycleLong">Separate reusable materials, repair useful objects, and turn safe waste materials into new creations.</p><span class="tag" data-i18n="tagReuse">Reuse materials</span></article>
+    <article class="card"><div class="icon">⚙️</div><h3 data-i18n="ethiopiaTitle">Ethiopian Innovation</h3><p data-i18n="ethiopiaText">Look for local challenges and design affordable solutions using materials available in your community.</p><span class="tag" data-i18n="tagLocal">Local solutions</span></article>
+    <article class="card"><div class="icon">⛰️</div><h3 data-i18n="earthTitle">Earth and Geology</h3><p data-i18n="earthText">Explore rocks, soil, volcanoes, and the Great Rift Valley. Observe nature carefully and record what you find.</p><span class="tag" data-i18n="tagEarth">Our planet</span></article>
+    <article class="card"><div class="icon">📱</div><h3 data-i18n="digitalTitle">Digital Creativity</h3><p data-i18n="digitalText">Make a presentation, poster, animation, or small learning website to share an idea with others.</p><span class="tag" data-i18n="tagCreate">Make something</span></article>
+  </div>
+</section>
+
+<section id="projects" class="page">
+  <div class="section-head"><div class="eyebrow" data-i18n="handsOn">Hands-on learning</div><h2 data-i18n="projectsHeading">Interactive mini-projects</h2><p data-i18n="projectsIntro">Change the settings and see how your choices affect the results. These are simple learning models, not professional engineering calculators.</p></div>
+  <div class="grid">
+    <article class="card">
+      <div class="icon">☀️</div><h3 data-i18n="solarSim">Solar Energy Simulator</h3><p data-i18n="sunHoursText">Sunlight hours per day</p>
+      <label for="sunRange"><span data-i18n="sunHours">Sunlight hours</span>: <output id="sunValue">6</output></label>
+      <input id="sunRange" type="range" min="1" max="10" value="6">
+      <label for="panelRange" data-i18n="panelSize">Panel size (watts)</label>
+      <input id="panelRange" type="range" min="50" max="500" step="50" value="200">
+      <div class="output" id="solarOutput" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <div class="icon">💧</div><h3 data-i18n="waterSim">Water-Saving Calculator</h3><p data-i18n="tapText">Water saved by turning off a tap</p>
+      <label for="tapRange"><span data-i18n="minutesDay">Minutes saved each day</span>: <output id="tapValue">5</output></label>
+      <input id="tapRange" type="range" min="1" max="20" value="5">
+      <label for="flowRange" data-i18n="flowRate">Tap flow (litres per minute)</label>
+      <input id="flowRange" type="range" min="2" max="12" value="6">
+      <div class="output" id="waterOutput" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <div class="icon">🌱</div><h3 data-i18n="farmSim">Plant-Watering Planner</h3><p data-i18n="soilText">How dry is the soil?</p>
+      <label for="soilRange"><span data-i18n="soilDryness">Soil dryness</span>: <output id="soilValue">50</output>%</label>
+      <input id="soilRange" type="range" min="0" max="100" value="50">
+      <label for="plantSelect" data-i18n="plantType">Plant type</label>
+      <select id="plantSelect"><option value="vegetable" data-i18n="vegetables">Vegetables</option><option value="herb" data-i18n="herbs">Herbs</option><option value="succulent" data-i18n="succulents">Succulents</option></select>
+      <div class="output" id="farmOutput" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <div class="icon">♻️</div><h3 data-i18n="recycleChallenge">Recycling Challenge</h3><p data-i18n="recyclePrompt">Choose an item to find a responsible next step.</p>
+      <label for="wasteSelect" data-i18n="itemType">Item</label>
+      <select id="wasteSelect"><option value="plastic" data-i18n="plasticBottle">Plastic bottle</option><option value="paper" data-i18n="paper">Paper</option><option value="food" data-i18n="foodScraps">Food scraps</option><option value="glass" data-i18n="glass">Glass jar</option><option value="battery" data-i18n="battery">Battery</option></select>
+      <button class="btn btn-primary" id="recycleBtn" data-i18n="getTip">Get a tip</button>
+      <div class="output" id="recycleOutput" aria-live="polite"></div>
+    </article>
+  </div>
+</section>
+
+<section id="quiz" class="page">
+  <div class="section-head"><div class="eyebrow" data-i18n="testYourself">Test your knowledge</div><h2 data-i18n="quizHeading">Science and sustainability quiz</h2><p data-i18n="quizIntro">Answer the questions and check your score.</p></div>
+  <div class="panel">
+    <div class="small"><span data-i18n="questionLabel">Question</span> <span id="qNumber">1</span> / <span id="qTotal">5</span></div>
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <div id="quizFeedback" class="output" hidden aria-live="polite"></div>
+    <div class="actions"><button class="btn btn-primary" id="nextQuestion" data-i18n="nextQuestion" disabled>Next question →</button><button class="btn btn-secondary" id="restartQuiz" data-i18n="restartQuiz">Start again</button></div>
+    <div id="quizResult" class="output" hidden aria-live="polite"></div>
+  </div>
+  <div class="teacher-tools">
+    <button type="button" class="btn btn-secondary" id="teacherToggle">👩‍🏫 Teacher Mode</button>
+    <div id="teacherPanel" hidden>
+      <h3 id="teacherHeading">Manage quiz questions</h3>
+      <p class="teacher-hint" id="teacherHint">Add, edit, or delete questions. Changes are saved in this browser on this device.</p>
+      <form id="teacherForm" class="teacher-form">
+        <label id="teacherQuestionLabel" for="teacherQuestion">Question</label>
+        <textarea id="teacherQuestion" required></textarea>
+        <label id="teacherAnswersLabel">Answer choices</label>
+        <input id="teacherAnswer0" required placeholder="Answer 1">
+        <input id="teacherAnswer1" required placeholder="Answer 2">
+        <input id="teacherAnswer2" required placeholder="Answer 3">
+        <input id="teacherAnswer3" required placeholder="Answer 4">
+        <label id="teacherCorrectLabel" for="teacherCorrect">Correct answer</label>
+        <select id="teacherCorrect"><option value="0">Answer 1</option><option value="1">Answer 2</option><option value="2">Answer 3</option><option value="3">Answer 4</option></select>
+        <label id="teacherWhyLabel" for="teacherWhy">Explanation</label>
+        <textarea id="teacherWhy"></textarea>
+        <div class="actions"><button type="submit" class="btn btn-primary" id="teacherSave">➕ Add question</button><button type="button" class="btn btn-secondary" id="teacherCancel" hidden>Cancel edit</button></div>
+      </form>
+      <h4 id="teacherListHeading">Current questions</h4>
+      <div id="teacherQuestionList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="page">
+  <div class="section-head">
+    <div class="eyebrow" data-i18n="bonusGame">BONUS UNLOCKED</div>
+    <h2 data-i18n="gameHeading">♻️ Eco Hero</h2>
+    <p data-i18n="gameIntro">You earned 5/5! Play Eco Hero: collect recyclable items and avoid mixed rubbish.</p>
+  </div>
+  <div class="game-wrap">
+    <div class="game-hud">
+      <span><span data-i18n="gameScore">Score</span>: <span id="gameScore">0</span></span>
+      <span><span data-i18n="gameLives">Lives</span>: <span id="gameLives">3</span> ❤️</span>
+      <span><span data-i18n="gameBest">Best</span>: <span id="gameBest">0</span></span>
+    </div>
+    <canvas id="gameCanvas" width="640" height="480" aria-label="Eco Hero recycling game"></canvas>
+    <p id="gameStatus" class="output" aria-live="polite"></p>
+    <div class="game-controls">
+      <button class="btn btn-secondary" id="leftBtn" aria-label="Move left">⬅️</button>
+      <button class="btn btn-primary" id="startGame" data-i18n="startGame">▶ Start game</button>
+      <button class="btn btn-secondary" id="rightBtn" aria-label="Move right">➡️</button>
+    </div>
+    <p class="small" data-i18n="gameInstructions">Use the left/right arrow keys on a computer, or tap the arrow buttons on a phone. Collect ♻️ recyclable items (+1); avoid 🗑️ rubbish (lose a life).</p>
+    <div class="actions">
+      <button class="btn btn-secondary" data-go="quiz" data-i18n="backQuiz">↩ Back to quiz</button>
+      <button class="btn btn-secondary" data-go="home" data-i18n="backHome">Home</button>
+    </div>
+  </div>
+</section>
+
+<section id="ideas" class="page">
+  <div class="section-head"><div class="eyebrow" data-i18n="yourTurn">Your turn</div><h2 data-i18n="ideasHeading">My Ideas Notebook</h2><p data-i18n="ideasIntro">Save your project ideas on this device. Your saved ideas stay in this browser unless you clear its storage.</p></div>
+  <div class="panel">
+    <label for="ideaTitle" data-i18n="ideaTitleLabel">Idea title</label><input id="ideaTitle" maxlength="100" data-i18n-placeholder="ideaTitlePlaceholder" placeholder="e.g. A school garden">
+    <label for="ideaCategory" data-i18n="categoryLabel">Category</label>
+    <select id="ideaCategory">
+      <option value="Technology" data-i18n="catTechnology">Technology</option><option value="Environment" data-i18n="catEnvironment">Environment</option><option value="Energy" data-i18n="catEnergy">Energy</option><option value="Agriculture" data-i18n="catAgriculture">Agriculture</option><option value="Water" data-i18n="catWater">Water</option><option value="Other" data-i18n="catOther">Other</option>
+    </select>
+    <label for="ideaDescription" data-i18n="descriptionLabel">Describe your idea</label><textarea id="ideaDescription" data-i18n-placeholder="ideaPlaceholder" placeholder="What problem will it solve? What materials will you need?"></textarea>
+    <div class="actions"><button class="btn btn-primary" id="saveIdea" data-i18n="saveIdea">💾 Save idea</button><button class="btn btn-secondary" id="exportIdeas" data-i18n="exportIdeas">⬇ Export ideas</button><button class="btn btn-secondary" id="clearIdeas" data-i18n="clearIdeas">Clear all</button></div>
+    <div class="output" id="ideaMessage" hidden aria-live="polite"></div>
+  </div>
+  <div class="section-head"><h2 data-i18n="savedIdeas">Saved ideas</h2></div>
+  <div id="ideasList" class="grid"></div>
+</section>
+
+<section id="library" class="page">
+  <div class="section-head">
+    <div class="eyebrow">READ • LEARN • SHARE</div>
+    <h2>📚 Book Library / የመጻሕፍት ቤተ-መጻሕፍት</h2>
+    <p>Add your own books to this library. The files are saved in this browser on this device.</p>
+    <p lang="am">የራስዎን መጻሕፍት ወደዚህ ቤተ-መጻሕፍት ያስገቡ። ፋይሎቹ በዚህ መሣሪያ አሳሽ ውስጥ ይቀመጣሉ።</p>
+  </div>
+  <div class="panel">
+    <label for="bookTitle">Book title / የመጽሐፉ ርዕስ</label>
+    <input id="bookTitle" maxlength="120" placeholder="e.g. Grade 7 Geography / 7ኛ ክፍል ጂኦግራፊ">
+    <label for="bookFile">Choose a book file / የመጽሐፍ ፋይል ይምረጡ</label>
+    <input id="bookFile" type="file" accept=".pdf,.epub,.txt,.html,application/pdf,application/epub+zip,text/plain,text/html">
+    <div class="actions"><button class="btn btn-primary" id="addBookBtn">➕ Add book / መጽሐፍ ጨምር</button></div>
+    <div id="bookMessage" class="output" hidden aria-live="polite"></div>
+    <p class="small">Supported files: PDF, EPUB, TXT, and HTML. This library is local to this browser; it does not upload books to the internet.</p>
+  </div>
+  <div class="section-head"><h2>Your books / መጻሕፍትዎ</h2></div>
+  <h2> Moreother/በተጨማሪም</h2>
+  <h6>you will find books on "Ethio National School.grade 1,2,3... resorces"  on telegram page</h6>
+  <h6>በተጨማሪም ለሎች መጽሃፍቶችን በ  "Ethio National School.grade 1,2,3... resorces" ቴሌግራም ገጽ ላይ ታገኛላችሁ።</h6>
+  <div id="booksList" class="grid"><p class="small">Loading your library…</p></div>
+</section>
+
+<section id="ethiopia" class="page">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">LAND OF ORIGINS • የታሪክና የባህል ምድር</div>
+      <h1> Discover <em>Ethiopia</em></h1>
+      <p>Ethiopia is a country in the Horn of Africa, known for its ancient history, diverse cultures, highlands, and remarkable natural landscapes.</p>
+      <p lang="am">ኢትዮጵያ በአፍሪካ ቀንድ የምትገኝ፣ በጥንታዊ ታሪኳ፣ በተለያዩ ባህሎቿ፣ በደጋማ መሬቶቿና በተፈጥሮ ውበቷ የምትታወቅ ሀገር ናት።</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img src="birkye ensisa 1.png" alt="">
+    <img src="birkye ensisa 2.png" alt=""></div>
+  </div>
+  <div class="section-head"><h2>Explore Ethiopia / ኢትዮጵያን ያስሱ</h2><p>Learn a little about the country and its people.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon"><img src="geography.png" alt=""></div><h3>Geography / ጂኦግራፊ</h3><p>Ethiopia is in the Horn of Africa. It has high mountains, plateaus, valleys, lakes, and part of the Great Rift Valley. Addis Ababa is its capital city.</p><p lang="am">ኢትዮጵያ በአፍሪካ ቀንድ ትገኛለች። ተራሮች፣ ደጋማ ቦታዎች፣ ሸለቆዎችና ሐይቆች አሏት። አዲስ አበባ ዋና ከተማዋ ናት።</p></article>
+    <article class="card"><div class="icon"><img src="axum.jpg" alt="">
+    <img src="IMG_20261111_171128.png" alt=""></div><h3>History / ታሪክ</h3><p>Ethiopia has a long and rich history. The ancient kingdoms of Aksum left important obelisks, coins, and other historical remains. Lalibela is famous for its rock-hewn churches.</p><p lang="am">ኢትዮጵያ ረጅምና የበለፀገ ታሪክ አላት። የጥንቷ አክሱም መንግሥት ሐውልቶችንና ሌሎች ታሪካዊ ቅርሶችን ትቶ አልፏል። ላሊበላ በድንጋይ ተፈልፍለው በተሠሩ ቤተክርስቲያናት ትታወቃለች።</p></article>
+    <article class="card"><div class="icon"><img src="bahil.png" alt=""></div><h3>People and cultures / ሕዝቦችና ባህሎች</h3><p>Ethiopia is home to many peoples, languages, traditions, music, clothing styles, and celebrations. Respect and curiosity help us learn from one another.</p><p lang="am">ኢትዮጵያ የብዙ ሕዝቦች፣ ቋንቋዎች፣ ወጎች፣ ሙዚቃዎችና በዓላት መኖሪያ ናት። ባህሎችን ማክበር አስፈላጊ ነው።</p></article>
+    <article class="card"><div class="icon"><img src="cofee.png" alt=""><img src="cofee. 2.png" alt=""></div><h3>Coffee / ቡና</h3><p>Coffee has deep cultural importance in Ethiopia. The coffee ceremony is a valued tradition that brings family, friends, and guests together.</p><p lang="am">ቡና በኢትዮጵያ ባህል ውስጥ ትልቅ ቦታ አለው። የቡና ሥነ-ሥርዓት ቤተሰብንና እንግዶችን የሚያገናኝ ውድ ባህል ነው።</p></article>
+    <article class="card"><div class="icon"><img src="gibrina.png" alt=""></div><h3>Agriculture / ግብርና</h3><p>Agriculture is important to many communities. Crops include teff, maize, wheat, coffee, and many fruits and vegetables.</p><p lang="am">ግብርና ለብዙ ማኅበረሰቦች አስፈላጊ ነው። ከሚበቅሉ ሰብሎች ቴፍ፣ በቆሎ፣ ስንዴና ቡና ይገኙበታል።</p></article>
+    <article class="card"><div class="icon"><img src="bale.jpg" alt=""></div><h3>Natural heritage / የተፈጥሮ ቅርስ</h3><p>Places such as the Simien Mountains, the Bale Mountains, and the Great Rift Valley show Ethiopia’s varied landscapes and wildlife.</p><p lang="am">እንደ ሰሜን ተራሮች፣ ባሌ ተራሮችና ታላቁ ስምጥ ሸለቆ ያሉ ቦታዎች የኢትዮጵያን የተለያየ የተፈጥሮ ገጽታ ያሳያሉ።</p></article>
+  </div>
+  <div class="panel"><h3>Did you know? / ያውቁ ኖሯል?</h3><p>The Ethiopian calendar has 13 months: 12 months of 30 days and a 13th month of 5 or 6 days.</p><p lang="am">የኢትዮጵያ የዘመን አቆጣጠር 13 ወራት አሉት፤ 12ቱ ወራት እያንዳንዳቸው 30 ቀናት ሲኖሯቸው 13ኛው ወር 5 ወይም 6 ቀናት አሉት።</p></div>
+</section>
+
+</main>
+<footer><span data-i18n="footerText">ETHIO IDEAS • Learn, create, and make a positive difference.</span><br><span class="small" data-i18n="offlineText">This website works offline after you save this HTML file on your device.</span></footer>
+
+<script>
+const translations = {
+en: {
+bonusGame:"BONUS UNLOCKED",gameHeading:"♻️ Eco Hero",gameIntro:"You earned 5/5! Play Eco Hero: collect recyclable items and avoid mixed rubbish.",gameScore:"Score",gameLives:"Lives",gameBest:"Best",startGame:"▶ Start game",gameInstructions:"Use the left/right arrow keys on a computer, or tap the arrow buttons on a phone. Collect ♻️ recyclable items (+1); avoid 🗑️ rubbish (lose a life).",backQuiz:"↩ Back to quiz",backHome:"Home",perfectBonus:"Perfect score! You unlocked a bonus game.",playBonus:"🎮🕹️ Play bonus game",gameReady:"Ready? Press Start game!",gameRunning:"Collect recyclable items and avoid rubbish!",gameWon:"Amazing! You won the game🎉🎉🎉☺️",gameOver:"Game over! Try again and beat your score.",navHome:"Home",navSubjects:"Explore",navProjects:"Projects",navQuiz:"Quiz",navIdeas:"My Ideas",eyebrow:"Imagine • Build • Improve",
+heroTitle:'Ideas today idea.<br><em>Better tomorrow.</em>',heroText:"Explore practical technology, protect our environment, and discover simple projects that can make a difference in Ethiopia.",exploreBtn:"Explore topics →",projectBtn:"Try a simulator",stat1:"Care for Earth",stat2:"Use clean energy",stat3:"Create new ideas",featuredTitle:"Featured learning areas",featuredText:"Learn by exploring, testing, and making.",
+computerTitle:"Computer Technology",computerText:"Understand websites, coding, data, and how digital tools solve problems.",tagDigital:"Digital skills",solarTitle:"Solar Energy",solarText:"See how sunlight can be converted into useful electricity.",tagClean:"Clean energy",environmentTitle:"Environmental Protection",environmentText:"Explore ways to reduce waste, save water, and care for nature.",tagPlanet:"Protect our planet",
+exploreEyebrow:"Explore the world",subjectsHeading:"Ideas that can help our communities",subjectsIntro:"Choose a topic and think about how you could use it in your school or neighborhood.",computerLong:"Coding can create websites, useful apps, digital art, and tools for learning. Start with a simple webpage and improve it step by step.",environmentLong:"Plant native trees, keep waterways clean, sort rubbish, and reuse items instead of throwing them away.",solarLong:"Solar panels use sunlight to generate electricity. Solar power can support lighting, phone charging, and other energy needs.",farmTitle:"Smart Agriculture",farmLong:"Check soil moisture, water plants when needed, use compost, and observe how weather affects crops.",tagFood:"Food and farming",waterTitle:"Water Conservation",waterLong:"Fix leaks, collect rainwater safely, and use only the water needed for washing and gardening.",tagWater:"Save water",recycleTitle:"Recycling and Reuse",recycleLong:"Separate reusable materials, repair useful objects, and turn safe waste materials into new creations.",tagReuse:"Reuse materials",ethiopiaTitle:"Ethiopian Innovation",ethiopiaText:"Look for local challenges and design affordable solutions using materials available in your community.",tagLocal:"Local solutions",earthTitle:"Earth and Geology",earthText:"Explore rocks, soil, volcanoes, and the Great Rift Valley. Observe nature carefully and record what you find.",tagEarth:"Our planet",digitalTitle:"Digital Creativity",digitalText:"Make a presentation, poster, animation, or small learning website to share an idea with others.",tagCreate:"Make something",
+handsOn:"Hands-on learning",projectsHeading:"Interactive mini-projects",projectsIntro:"Change the settings and see how your choices affect the results. These are simple learning models, not professional engineering calculators.",solarSim:"Solar Energy Simulator",sunHoursText:"Sunlight hours per day",sunHours:"Sunlight hours",panelSize:"Panel size (watts)",waterSim:"Water-Saving Calculator",tapText:"Water saved by turning off a tap",minutesDay:"Minutes saved each day",flowRate:"Tap flow (litres per minute)",farmSim:"Plant-Watering Planner",soilText:"How dry is the soil?",soilDryness:"Soil dryness",plantType:"Plant type",vegetables:"Vegetables",herbs:"Herbs",succulents:"Succulents",recycleChallenge:"Recycling Challenge",recyclePrompt:"Choose an item to find a responsible next step.",itemType:"Item",plasticBottle:"Plastic bottle",paper:"Paper",foodScraps:"Food scraps",glass:"Glass jar",battery:"Battery",getTip:"Get a tip",
+testYourself:"Test your knowledge",quizHeading:"Science and sustainability quiz",quizIntro:"Answer the questions and check your score.",questionLabel:"Question",nextQuestion:"Next question →",restartQuiz:"Start again",yourTurn:"Your turn",ideasHeading:"My Ideas Notebook",ideasIntro:"Save your project ideas on this device. Your saved ideas stay in this browser unless you clear its storage.",ideaTitleLabel:"Idea title",ideaTitlePlaceholder:"e.g. A school garden",categoryLabel:"Category",catTechnology:"Technology",catEnvironment:"Environment",catEnergy:"Energy",catAgriculture:"Agriculture",catWater:"Water",catOther:"Other",descriptionLabel:"Describe your idea",ideaPlaceholder:"What problem will it solve? What materials will you need?",saveIdea:"💾 Save idea",exportIdeas:"⬇ Export ideas",clearIdeas:"Clear all",savedIdeas:"Saved ideas",footerText:"ETHIO SCIENCE EXPO • Learn, create, and make a positive difference.",offlineText:"This website works offline after you save this HTML file on your device.",
+solarResult:(watts,hours,energy)=>`Estimated energy: <strong>${energy} Wh/day</strong><br>A ${watts} W panel with ${hours} sunlight hours, using a simple 75% efficiency estimate.`,waterResult:(litres)=>`You could save about <strong>${litres} litres per week</strong> by avoiding unnecessary running water.`,farmDry:"The soil looks dry. Check the plant and water slowly if needed.",farmMedium:"Check the soil with your finger. Water only if the root area feels dry.",farmWet:"The soil may already be moist. Wait and check again before watering.",succulentTip:"Succulents usually need less frequent watering; let the soil dry well between watering.",recycleTips:{plastic:"Rinse it if needed and check whether your local collection accepts this plastic. Reuse it safely when possible.",paper:"Keep paper clean and dry for recycling, or reuse the blank side for notes.",food:"If appropriate, compost fruit and vegetable scraps rather than mixing them with general rubbish.",glass:"Handle carefully. Reuse the jar or place it in a suitable glass collection if available.",battery:"Do not burn or open batteries. Keep them away from children and ask a suitable collection point how to dispose of them safely."},
+quiz:[{q:"Who did find medicine for blharzia or snail fever?",a:["yalemtsehay wedajo","dr aklilu lama","brhanu nega","meles zenawi"],correct:1,why:"doctor aklilu lama did find traditional treatment for snail fever."},{q:"Wwhat is the combination of biology and physics?",a:["BIOCHEMISTRY","BIOPHYSICS","PHYSICAL CHEMISTRY","SCINCE"],correct:1,why:" THE COMINATION OF BIOLOGY AND PHYSICS IS BIOPYSICS AND STUDIES ABOUT PHYSICAL PHENOMINA AND PROCESS IN LIVING THINGS."},{q:"WhO BUILT THE FIRST DYNAMO",a:["MICHAEL FARADAI","ALBERT ELSTYLE","D.R TEWELDEBRHANGEBREEGZIABHER","MARIICURI"],correct:0,why:"michaelaradai built the first dynamo"},{q:"The word scince comes from the greek word SCIENTIA witch means",a:["technology","research","knowledge","nature"],correct:2,why:"the word scince comes from greekword scientia."},{q:"Aperson who studies about scince is",a:["doctor","scintist","enginier","Technologist"],correct:1,why:"a person who studies scince is scintist."}],
+correct:"Correct! ",incorrect:"Not quite. ",scoreText:(score,total)=>`You scored <strong>${score} out of ${total}</strong>.`,allDone:"Quiz complete!",chooseAnswer:"Choose an answer to continue.",titleRequired:"Please enter an idea title and description.",ideaSaved:"Your idea has been saved on this device.",noIdeas:"No saved ideas yet. Add your first idea above!",confirmClear:"Delete all saved ideas from this device?",ideasCleared:"All saved ideas have been removed.",exportEmpty:"There are no ideas to export yet.",exported:"Your ideas file has been prepared.",delete:"Delete",category:"Category",savedOn:"Saved",deleted:"Idea deleted.",solarTitleLabel:"Solar energy",perDay:"per day",weekly:"weekly"
+},
+am: {
+bonusGame:"ልዩ ጨዋታ ተከፍቷል",gameHeading:"♻️ ኢኮ ጀግና",gameIntro:"5/5 አምጥተዋል! ኢኮ ጀግናን ይጫወቱ፦ እንደገና ጥቅም ላይ የሚውሉ ዕቃዎችን ይሰብስቡ፣ ቆሻሻን ያስወግዱ።",gameScore:"ነጥብ",gameLives:"ሕይወት",gameBest:"ምርጥ ውጤት",startGame:"▶ ጨዋታ ጀምር",gameInstructions:"በኮምፒውተር የግራ/ቀኝ ቁልፎችን ይጠቀሙ፤ በስልክ የቀስት ቁልፎቹን ይንኩ። ♻️ እንደገና ጥቅም ላይ የሚውሉ ዕቃዎችን ይሰብስቡ (+1)፤ 🗑️ ቆሻሻን ያስወግዱ (አንድ ሕይወት ይቀንሳል)።",backQuiz:"↩ ወደ ጥያቄዎች ተመለስ",backHome:"መነሻ",perfectBonus:"ፍጹም ውጤት! ልዩ ጨዋታ ከፍተዋል።",playBonus:"🎮 ልዩ ጨዋታ ይጫወቱ",gameReady:"ዝግጁ ነዎት? ጨዋታ ጀምርን ይጫኑ!",gameRunning:"የሚመለሱ ዕቃዎችን ይሰብስቡ፣ ቆሻሻን ያስወግዱ!",gameWon:"አስደናቂ!🎉🎉🎉🎉☺️☺️",gameOver:"ጨዋታው ተጠናቋል! እንደገና ይሞክሩ።",navHome:"መነሻ🏡",navSubjects:"ይመርምሩ🔎",navProjects:"ፕሮጀክቶች⚙️",navQuiz:"ጥያቄዎች❔",navIdeas:"የእኔ ሀሳቦች🧠", eyebrow:"አስብ • ገንባ • አሻሽል",
+heroTitle:'የዛሬ ሀሳብ።<br><em>የነገ መሻሻል።</em>',heroText:"ተግባራዊ ቴክኖሎጂን ይመርምሩ፣ አካባቢያችንን ይጠብቁ፣ በኢትዮጵያም ለውጥ ሊያመጡ የሚችሉ ቀላል ፕሮጀክቶችን ይፈልጉ።",exploreBtn:"ርዕሶችን ይመልከቱ →",projectBtn:"ማስመሰያ ይሞክሩ",stat1:"ምድራችንን መጠበቅ",stat2:"ንጹህ ኃይል መጠቀም",stat3:"አዳዲስ ሀሳቦችን መፍጠር",featuredTitle:"ዋና የመማሪያ ዘርፎች",featuredText:"በመመርመር፣ በመሞከር እና በመፍጠር ይማሩ።",
+computerTitle:"የኮምፒውተር ቴክኖሎጂ",computerText:"ድረገጾችን፣ ኮዲንግን፣ መረጃን እና ዲጂታል መሣሪያዎች ችግሮችን እንዴት እንደሚፈቱ ይረዱ።",tagDigital:"ዲጂታል ክህሎት",solarTitle:"የፀሐይ ኃይል",solarText:"የፀሐይ ብርሃን ወደ ጠቃሚ ኤሌክትሪክ እንዴት እንደሚቀየር ይመልከቱ።",tagClean:"ንጹህ ኃይል",environmentTitle:"የአካባቢ ጥበቃ",environmentText:"ቆሻሻን ለመቀነስ፣ ውሃን ለመቆጠብ እና ተፈጥሮን ለመጠበቅ የሚረዱ መንገዶችን ይመርምሩ።",tagPlanet:"ምድራችንን እንጠብቅ",
+exploreEyebrow:"ዓለምን ይመርምሩ",subjectsHeading:"ማህበረሰባችንን ሊረዱ የሚችሉ ሀሳቦች",subjectsIntro:"አንድ ርዕስ ይምረጡና በትምህርት ቤትዎ ወይም በአካባቢዎ እንዴት ሊጠቀሙበት እንደሚችሉ ያስቡ።",computerLong:"ኮዲንግ ድረገጾችን፣ ጠቃሚ መተግበሪያዎችን፣ ዲጂታል ጥበብን እና የመማሪያ መሣሪያዎችን ለመፍጠር ይረዳል። ቀላል ድረገጽ በመሥራት ይጀምሩ።",environmentLong:"የአካባቢውን ዛፎች ይትከሉ፣ የውሃ መንገዶችን ንጹህ ያድርጉ፣ ቆሻሻን ይለዩ እና ዕቃዎችን ከመጣል ይልቅ እንደገና ይጠቀሙ።",solarLong:"የፀሐይ ፓነሎች የፀሐይ ብርሃንን በመጠቀም ኤሌክትሪክ ያመነጫሉ። ለመብራት፣ ስልክ ለመሙላት እና ለሌሎች ፍላጎቶች ሊረዱ ይችላሉ።",farmTitle:"ዘመናዊ ግብርና",farmLong:"የአፈርን እርጥበት ይመልከቱ፣ እፅዋትን ሲያስፈልግ ያጠጡ፣ ኮምፖስት ይጠቀሙ እና የአየር ሁኔታ ሰብሎችን እንዴት እንደሚነካ ይመልከቱ።",tagFood:"ምግብና ግብርና",waterTitle:"ውሃ መቆጠብ",waterLong:"የሚያፈስሱ ቧንቧዎችን ያስተካክሉ፣ የዝናብ ውሃን በደህና ይሰብስቡ እና የሚያስፈልገውን ያህል ብቻ ይጠቀሙ።",tagWater:"ውሃ እንቆጥብ",recycleTitle:"መልሶ መጠቀምና ሪሳይክል",recycleLong:"እንደገና ሊጠቀሙባቸው የሚችሉ ነገሮችን ይለዩ፣ የሚጠገኑ ዕቃዎችን ያስተካክሉ እና ደህንነቱ የተጠበቀ ቆሻሻን ወደ አዲስ ፈጠራ ይቀይሩ።",tagReuse:"ዕቃዎችን መልሶ መጠቀም",ethiopiaTitle:"የኢትዮጵያ ፈጠራ",ethiopiaText:"በአካባቢዎ ያሉ ችግሮችን ይፈልጉና በቀላሉ በሚገኙ ዕቃዎች የሚሠሩ መፍትሄዎችን ያቅዱ።",tagLocal:"የአካባቢ መፍትሄዎች",earthTitle:"ምድርና ጂኦሎጂ",earthText:"ድንጋዮችን፣ አፈርን፣ እሳተ ገሞራዎችን እና ታላቁን የስምጥ ሸለቆ ይመርምሩ። ያዩትን በጥንቃቄ ይመዝግቡ።",tagEarth:"ምድራችን",digitalTitle:"ዲጂታል ፈጠራ",digitalText:"ሀሳብዎን ለሌሎች ለማካፈል አቀራረብ፣ ፖስተር፣ አኒሜሽን ወይም ቀላል የመማሪያ ድረገጽ ይሥሩ።",tagCreate:"አንድ ነገር ይፍጠሩ",
+handsOn:"በተግባር መማር",projectsHeading:"ተሳታፊ ትንንሽ ፕሮጀክቶች",projectsIntro:"ቅንብሮቹን ቀይረው ውጤቱን ይመልከቱ። እነዚህ ለመማር የተዘጋጁ ቀላል ሞዴሎች ናቸው።",solarSim:"የፀሐይ ኃይል ማስመሰያ",sunHoursText:"በቀን የፀሐይ ብርሃን ሰዓታት",sunHours:"የብርሃን ሰዓታት",panelSize:"የፓነል መጠን (ዋት)",waterSim:"ውሃ መቆጠብ ማስሊያ",tapText:"ቧንቧን በመዝጋት የሚቆጠብ ውሃ",minutesDay:"በየቀኑ የሚቆጠቡ ደቂቃዎች",flowRate:"የቧንቧ ፍሰት (ሊትር/ደቂቃ)",farmSim:"የእፅዋት ማጠጫ እቅድ",soilText:"አፈሩ ምን ያህል ደረቅ ነው?",soilDryness:"የአፈር ድርቀት",plantType:"የእፅዋት ዓይነት",vegetables:"አትክልቶች",herbs:"ቅጠላ ቅጠሎች",succulents:"ውሃ በትንሹ የሚፈልጉ እፅዋት",recycleChallenge:"የሪሳይክል ፈተና",recyclePrompt:"ቀጣዩን ትክክለኛ እርምጃ ለማወቅ ዕቃ ይምረጡ።",itemType:"ዕቃ",plasticBottle:"የፕላስቲክ ጠርሙስ",paper:"ወረቀት",foodScraps:"የምግብ ቅሪት",glass:"የብርጭቆ ማሰሮ",battery:"ባትሪ",getTip:"ምክር ያግኙ",
+testYourself:"እውቀትዎን ይፈትሹ",quizHeading:"የሳይንስና ዘላቂነት ጥያቄዎች",quizIntro:"ጥያቄዎቹን ይመልሱና ውጤትዎን ይመልከቱ።",questionLabel:"ጥያቄ",nextQuestion:"ቀጣይ ጥያቄ →",restartQuiz:"እንደገና ጀምር",yourTurn:"አሁን የእርስዎ ተራ ነው",ideasHeading:"የእኔ ሀሳቦች ደብተር",ideasIntro:"የፕሮጀክት ሀሳቦችዎን በዚህ መሣሪያ ላይ ያስቀምጡ። የአሳሹን ውሂብ ካላጠፉ ድረስ ይቆያሉ።",ideaTitleLabel:"የሀሳብ ርዕስ",ideaTitlePlaceholder:"ለምሳሌ፦ የትምህርት ቤት አትክልት ቦታ",categoryLabel:"ምድብ",catTechnology:"ቴክኖሎጂ",catEnvironment:"አካባቢ",catEnergy:"ኃይል",catAgriculture:"ግብርና",catWater:"ውሃ",catOther:"ሌላ",descriptionLabel:"ሀሳብዎን ይግለጹ",ideaPlaceholder:"ምን ችግር ይፈታል? ምን ዕቃዎች ያስፈልጋሉ?",saveIdea:"💾 ሀሳብ አስቀምጥ",clearIdeas:"ሁሉንም አጥፋ",savedIdeas:"የተቀመጡ ሀሳቦች",footerText:"ETHIO ideas • ይማሩ፣ ይፍጠሩ፣ አዎንታዊ ለውጥ ያምጡ።",offlineText:"ይህን HTML ፋይል በመሣሪያዎ ላይ ካስቀመጡት ድረገጹ ያለ ኢንተርኔት ይሠራል።",
+solarResult:(watts,hours,energy)=>`የተገመተ ኃይል፦ <strong>${energy} Wh/ቀን</strong><br>${watts} ዋት ፓነል ለ${hours} ሰዓት ብርሃን ሲያገኝ፣ 75% ቀላል የብቃት ግምት በመጠቀም።`,waterResult:(litres)=>`ውሃ እንዳይባክን በማድረግ በሳምንት ወደ <strong>${litres} ሊትር</strong> መቆጠብ ይችላሉ።`,farmDry:"አፈሩ ደረቅ ይመስላል። እፅዋቱን ይመልከቱና ካስፈለገ በቀስታ ያጠጡ።",farmMedium:"አፈሩን በጣትዎ ይመርምሩ። ከሥሩ አጠገብ ደረቅ ከሆነ ብቻ ያጠጡ።",farmWet:"አፈሩ እርጥብ ሊሆን ይችላል። ከማጠጣትዎ በፊት ቆይተው እንደገና ይመልከቱ።",succulentTip:"ውሃ በትንሹ የሚፈልጉ እፅዋትን ብዙ ጊዜ ማጠጣት አያስፈልግም፤ በሁለት ማጠጫዎች መካከል አፈሩ በደንብ እንዲደርቅ ያድርጉ።",recycleTips:{plastic:"ካስፈለገ ያጠቡትና የአካባቢዎ የሪሳይክል አገልግሎት ይቀበለው እንደሆነ ይመልከቱ። በደህና ከተቻለ እንደገና ይጠቀሙበት።",paper:"ወረቀቱን ንጹህና ደረቅ አድርገው ለሪሳይክል ያዘጋጁ፣ ወይም ያልተጻፈበትን ጎን ለማስታወሻ ይጠቀሙ።",food:"ተገቢ ከሆነ የፍራፍሬና የአትክልት ቅሪትን ከአጠቃላይ ቆሻሻ ይልቅ ወደ ኮምፖስት ይቀይሩ።",glass:"በጥንቃቄ ይያዙት። ማሰሮውን እንደገና ይጠቀሙ ወይም ተገቢ የብርጭቆ መሰብሰቢያ ካለ ያስቀምጡት።",battery:"ባትሪዎችን አታቃጥሉ ወይም አትክፈቱ። ከልጆች ያርቁና በደህና ለማስወገድ ተገቢ የመሰብሰቢያ ቦታን ይጠይቁ።"},
+quiz:[{q:"ከሚከተሉት ውስጥ ታዳሽ የኃይል ምንጭ የትኛው ነው?",a:["ከሰል","የፀሐይ ብርሃን","ናፍጣ","የተፈጥሮ ጋዝ"],correct:1,why:"የፀሐይ ብርሃን በተፈጥሮ የሚታደስ ሲሆን ኤሌክትሪክ ለማመንጨት ይጠቅማል።"},{q:"የቀላልመኪና አይነት እና ጥቅሙ በትክክል ያልተዛመደው የቱነው?",a:["ዛፍ ቆራጭ ለመቁረጥ ➡️ ሽብልቅ","ተማሪ ባንዲራ ለመስቀል➡️ ዘንባይ ወለል" ,"መካኒክ ብሎን ለማጥበቅ➡️መፍቻ" ,"አናጺ ሚስማር ለመንቀል➡️መፈንቅል "],correct:1,why:"ባንዲራ ለመስቀል ዘምባይ ወለል አያገለግልም።ዘንባይ ወለል ክብደት ያላቸውን  ነገሮች በደረጃ ላይ ለማውጣት ነው የሚያገለግለው።"},{q:"________ከ ምግብ ጋር ተቀላቅለው የሚገቡ ጀርሞችን ለመገደል ይጠቅማል?",a:["ሃይድሮ ክሎሪክ አሲድ","ላክቲክ አሲድ","ዩሪክ አሲድ ","ሲትሪክ አሲድ"],correct:0,why:"ሃይድሮ ክሎሪክ አሲድ ከ ምግብ ጋር ተቀላቅሎ የገቡ ጀርሞችን ለመግደል ይጠቅማል።"},{q:"ብዙ ጊዜ የ ሽግግር ቀጠና ተቢሎ የሚታወቀው የቱ ነው?",a:["ሃሩር ሞቃታማ የባህር ዳርቻዎች","ደጋ የ አየር ንብረት ክልል","የ ሳር ምዲር ሞቃታማ የ አየር ንብረት ክልል","በረሃ የአየር ንብረት ክልል"],correct:2,why:"ብዙውን ጊዜ የሽግግር ቀጠና ተብሎ የሚታወቀው የ ሳር ምዲር ሞቃታማ የ አየር ንብረት ክልል ነው።"},{q:"ከሚከተሉት ውስጥ በሚስራቅ አፍሪካ የመአድን አጠቃቀም ችግር የሆነው የቱነው?",a:["የሰውሃይል መብዛት","የቴክኖሎጂ እጥረት","የ መሰረተልማት መሟላት","የሃገር ውስጥ ፍላጎት መጨመር "],correct:1,why:"የተክኖሎጂ እጥረት ለመአድን አጠቃቀም ችግር ስለ ሆነ።"}],
+correct:"ትክክል! ",incorrect:"ትክክል አይደለም። ",scoreText:(score,total)=>`ውጤትዎ <strong>${total} ውስጥ ${score}</strong> ነው።`,allDone:"ጥያቄዎቹ ተጠናቀቁ!",chooseAnswer:"ለመቀጠል መልስ ይምረጡ።",titleRequired:"እባክዎ የሀሳቡን ርዕስና መግለጫ ያስገቡ።",ideaSaved:"ሀሳብዎ በዚህ መሣሪያ ላይ ተቀምጧል።",noIdeas:"እስካሁን የተቀመጠ ሀሳብ የለም። የመጀመሪያ ሀሳብዎን ከላይ ያስገቡ!",confirmClear:"በዚህ መሣሪያ ላይ የተቀመጡትን ሁሉንም ሀሳቦች ይሰርዙ?",ideasCleared:"ሁሉም ሀሳቦች ተሰርዘዋል።",exportEmpty:"ለማውረድ ሀሳብ የለም።",exported:"የሀሳቦች ፋይል ተዘጋጅቷል።",delete:"ሰርዝ",category:"ምድብ",savedOn:"የተቀመጠበት ቀን",deleted:"ሀሳቡ ተሰርዟል።",solarTitleLabel:"የፀሐይ ኃይል",perDay:"በቀን",weekly:"በሳምንት"
+}
+};
+let lang="en";
+function tr(key){return translations[lang][key] ?? translations.en[key] ?? key;}
+function setLanguage(newLang){
+  lang=newLang; document.documentElement.lang=lang==="am"?"am":"en";
+  document.getElementById("langBtn").textContent=lang==="en"?"አማርኛ":"English";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(tr(k)!==undefined)el.innerHTML=tr(k)});
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));
+  renderQuestion();refreshTeacherLabels();renderTeacherList();updateSolar();updateWater();updateFarm();renderIdeas();updateRecycle();
+}
+document.getElementById("langBtn").addEventListener("click",()=>setLanguage(lang==="en"?"am":"en"));
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+
+const sunRange=document.getElementById("sunRange"),panelRange=document.getElementById("panelRange");
+function updateSolar(){let h=+sunRange.value,w=+panelRange.value;document.getElementById("sunValue").textContent=h;document.getElementById("solarOutput").innerHTML=tr("solarResult")(w,h,Math.round(w*h*.75));}
+sunRange.addEventListener("input",updateSolar);panelRange.addEventListener("input",updateSolar);
+const tapRange=document.getElementById("tapRange"),flowRange=document.getElementById("flowRange");
+function updateWater(){let m=+tapRange.value,f=+flowRange.value;document.getElementById("tapValue").textContent=m;document.getElementById("waterOutput").innerHTML=tr("waterResult")(m*f*7);}
+tapRange.addEventListener("input",updateWater);flowRange.addEventListener("input",updateWater);
+const soilRange=document.getElementById("soilRange"),plantSelect=document.getElementById("plantSelect");
+function updateFarm(){let dryness=+soilRange.value;document.getElementById("soilValue").textContent=dryness;let msg=dryness>=65?tr("farmDry"):dryness>=30?tr("farmMedium"):tr("farmWet");if(plantSelect.value==="succulent")msg+=" "+tr("succulentTip");document.getElementById("farmOutput").textContent=msg;}
+soilRange.addEventListener("input",updateFarm);plantSelect.addEventListener("change",updateFarm);
+function updateRecycle(){let k=document.getElementById("wasteSelect").value;document.getElementById("recycleOutput").textContent=tr("recycleTips")[k];}
+document.getElementById("recycleBtn").addEventListener("click",updateRecycle);document.getElementById("wasteSelect").addEventListener("change",updateRecycle);
+
+let quizIndex=0,quizScore=0,answered=false;
+function renderQuestion(){
+ const qs=getQuizQuestions();document.getElementById("qTotal").textContent=qs.length;
+ const questionEl=document.getElementById("questionText"),answersEl=document.getElementById("answers"),feedback=document.getElementById("quizFeedback"),result=document.getElementById("quizResult"),next=document.getElementById("nextQuestion");
+ if(quizIndex>=qs.length){
+   questionEl.textContent=tr("allDone");answersEl.innerHTML="";feedback.hidden=true;result.hidden=false;
+   result.innerHTML=tr("scoreText")(quizScore,qs.length);
+   if(quizScore===qs.length){
+     result.innerHTML += '<br><br><strong style="color:var(--gold)">'+tr("perfectBonus")+'</strong><br><button type="button" class="btn btn-primary" id="unlockGame">'+tr("playBonus")+'</button>';
+     setTimeout(()=>{const unlock=document.getElementById("unlockGame");if(unlock)unlock.addEventListener("click",()=>{showPage("game");resetGameUI();});},0);
+   }
+   next.disabled=true;return;
+ }
+ document.getElementById("qNumber").textContent=quizIndex+1;questionEl.textContent=qs[quizIndex].q;answersEl.innerHTML="";feedback.hidden=true;result.hidden=true;answered=false;next.disabled=true;
+ qs[quizIndex].a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>answerQuestion(i,b));answersEl.appendChild(b);});
+}
+function answerQuestion(choice,button){
+ if(answered)return;answered=true;const q=getQuizQuestions()[quizIndex];const buttons=[...document.querySelectorAll("#answers button")];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});const feedback=document.getElementById("quizFeedback");feedback.hidden=false;
+ if(choice===q.correct){quizScore++;feedback.innerHTML=tr("correct")+q.why;}else{button.classList.add("wrong");feedback.innerHTML=tr("incorrect")+q.why;}
+ document.getElementById("nextQuestion").disabled=false;
+}
+document.getElementById("nextQuestion").addEventListener("click",()=>{if(quizIndex<getQuizQuestions().length){quizIndex++;renderQuestion();}});
+document.getElementById("restartQuiz").addEventListener("click",()=>{quizIndex=0;quizScore=0;renderQuestion();});
+
+// Teacher Mode: question changes are stored locally for the selected language.
+const TEACHER_QUIZ_KEY="ethioIdeasTeacherQuiz_";
+let editingQuestionIndex=-1;
+function getQuizQuestions(){
+ try{const saved=localStorage.getItem(TEACHER_QUIZ_KEY+lang);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}}catch(e){}
+ return translations[lang].quiz.map(q=>({...q,a:[...q.a]}));
+}
+function saveQuizQuestions(qs){localStorage.setItem(TEACHER_QUIZ_KEY+lang,JSON.stringify(qs));}
+function teacherText(en,am){return lang==="am"?am:en;}
+function refreshTeacherLabels(){
+ document.getElementById("teacherToggle").textContent=teacherText("👩‍🏫 Teacher Mode","👩‍🏫 የመምህር ሁነታ");
+ document.getElementById("teacherHeading").textContent=teacherText("Manage quiz questions","የፈተና ጥያቄዎችን ያስተዳድሩ");
+ document.getElementById("teacherHint").textContent=teacherText("Add, edit, or delete questions. Changes are saved in this browser on this device.","ጥያቄዎችን ይጨምሩ፣ ያርትዑ ወይም ይሰርዙ። ለውጦቹ በዚህ መሣሪያ አሳሽ ውስጥ ይቀመጣሉ።");
+ document.getElementById("teacherQuestionLabel").textContent=teacherText("Question","ጥያቄ");
+ document.getElementById("teacherAnswersLabel").textContent=teacherText("Answer choices","የመልስ ምርጫዎች");
+ document.getElementById("teacherCorrectLabel").textContent=teacherText("Correct answer","ትክክለኛ መልስ");
+ document.getElementById("teacherWhyLabel").textContent=teacherText("Explanation","ማብራሪያ");
+ document.getElementById("teacherListHeading").textContent=teacherText("Current questions","አሁን ያሉ ጥያቄዎች");
+ document.getElementById("teacherSave").textContent=editingQuestionIndex<0?teacherText("➕ Add question","➕ ጥያቄ ጨምር"):teacherText("💾 Save changes","💾 ለውጦችን አስቀምጥ");
+ document.getElementById("teacherCancel").textContent=teacherText("Cancel edit","አርትዖት ሰርዝ");
+ [0,1,2,3].forEach(i=>{const el=document.getElementById("teacherAnswer"+i);el.placeholder=teacherText("Answer "+(i+1),"መልስ "+(i+1));});
+}
+function resetTeacherForm(){editingQuestionIndex=-1;document.getElementById("teacherForm").reset();document.getElementById("teacherCancel").hidden=true;refreshTeacherLabels();}
+function renderTeacherList(){
+ const list=document.getElementById("teacherQuestionList");list.innerHTML="";
+ getQuizQuestions().forEach((q,i)=>{
+  const item=document.createElement("div");item.className="teacher-question";
+  const title=document.createElement("strong");title.textContent=(i+1)+". "+q.q;item.appendChild(title);
+  const detail=document.createElement("p");detail.textContent=teacherText("Correct: ","ትክክለኛ መልስ፦ ")+(q.a[q.correct]||"");item.appendChild(detail);
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.type="button";edit.className="btn btn-secondary";edit.textContent=teacherText("✏️ Edit","✏️ አስተካክል");edit.addEventListener("click",()=>{
+   document.getElementById("teacherQuestion").value=q.q;
+   q.a.forEach((a,j)=>document.getElementById("teacherAnswer"+j).value=a);
+   document.getElementById("teacherCorrect").value=String(q.correct);
+   document.getElementById("teacherWhy").value=q.why||"";
+   editingQuestionIndex=i;document.getElementById("teacherCancel").hidden=false;refreshTeacherLabels();document.getElementById("teacherQuestion").focus();
+  });
+  const del=document.createElement("button");del.type="button";del.className="btn btn-secondary";del.textContent=teacherText("🗑️ Delete","🗑️ ሰርዝ");del.addEventListener("click",()=>{
+   if(!confirm(teacherText("Delete this question?","ይህን ጥያቄ ይሰርዙ?")))return;
+   const qs=getQuizQuestions();qs.splice(i,1);saveQuizQuestions(qs);if(quizIndex>=qs.length)quizIndex=Math.max(0,qs.length-1);quizScore=0;renderQuestion();renderTeacherList();resetTeacherForm();
+  });
+  actions.append(edit,del);item.appendChild(actions);list.appendChild(item);
+ });
+ if(!list.children.length){const empty=document.createElement("p");empty.textContent=teacherText("No questions yet. Add one above.","ገና ጥያቄ የለም። ከላይ ይጨምሩ።");list.appendChild(empty);}
+}
+document.getElementById("teacherToggle").addEventListener("click",()=>{const panel=document.getElementById("teacherPanel");panel.hidden=!panel.hidden;if(!panel.hidden){refreshTeacherLabels();renderTeacherList();}});
+document.getElementById("teacherForm").addEventListener("submit",e=>{
+ e.preventDefault();const q=document.getElementById("teacherQuestion").value.trim();const a=[0,1,2,3].map(i=>document.getElementById("teacherAnswer"+i).value.trim());const why=document.getElementById("teacherWhy").value.trim();
+ if(!q||a.some(x=>!x)){alert(teacherText("Please enter a question and all four answers.","እባክዎ ጥያቄውንና አራቱንም መልሶች ያስገቡ።"));return;}
+ const qs=getQuizQuestions();const item={q,a,correct:Number(document.getElementById("teacherCorrect").value),why};
+ if(editingQuestionIndex<0)qs.push(item);else qs[editingQuestionIndex]=item;
+ saveQuizQuestions(qs);quizIndex=0;quizScore=0;renderQuestion();renderTeacherList();resetTeacherForm();
+});
+document.getElementById("teacherCancel").addEventListener("click",resetTeacherForm);
+
+const IDEA_KEY="ethioScienceExpoIdeas";
+function getIdeas(){try{return JSON.parse(localStorage.getItem(IDEA_KEY)||"[]")}catch(e){return []}}
+function putIdeas(ideas){localStorage.setItem(IDEA_KEY,JSON.stringify(ideas));}
+function showIdeaMessage(message){const el=document.getElementById("ideaMessage");el.hidden=false;el.textContent=message;}
+document.getElementById("saveIdea").addEventListener("click",()=>{
+ const title=document.getElementById("ideaTitle").value.trim(),description=document.getElementById("ideaDescription").value.trim();
+ if(!title||!description){showIdeaMessage(tr("titleRequired"));return;}
+ const ideas=getIdeas();ideas.unshift({id:Date.now(),title,category:document.getElementById("ideaCategory").value,description,date:new Date().toLocaleDateString()});putIdeas(ideas);
+ document.getElementById("ideaTitle").value="";document.getElementById("ideaDescription").value="";showIdeaMessage(tr("ideaSaved"));renderIdeas();
+});
+function renderIdeas(){
+ const list=document.getElementById("ideasList");list.innerHTML="";const ideas=getIdeas();
+ if(!ideas.length){const p=document.createElement("p");p.className="small";p.textContent=tr("noIdeas");list.appendChild(p);return;}
+ ideas.forEach(idea=>{const card=document.createElement("article");card.className="card";const h=document.createElement("h3");h.textContent=idea.title;const tag=document.createElement("span");tag.className="tag";tag.textContent=tr("cat"+idea.category)||idea.category;const p=document.createElement("p");p.textContent=idea.description;const small=document.createElement("div");small.className="small";small.textContent=tr("savedOn")+": "+idea.date;const del=document.createElement("button");del.className="btn btn-secondary";del.textContent=tr("delete");del.addEventListener("click",()=>{putIdeas(getIdeas().filter(x=>x.id!==idea.id));showIdeaMessage(tr("deleted"));renderIdeas()});card.append(h,tag,p,small,del);list.appendChild(card);});
+}
+document.getElementById("clearIdeas").addEventListener("click",()=>{if(confirm(tr("confirmClear"))){putIdeas([]);showIdeaMessage(tr("ideasCleared"));renderIdeas();}});
+document.getElementById("exportIdeas").addEventListener("click",()=>{
+ const ideas=getIdeas();if(!ideas.length){showIdeaMessage(tr("exportEmpty"));return;}
+ const blob=new Blob([JSON.stringify(ideas,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ethio-science-expo-ideas.json";a.click();URL.revokeObjectURL(url);showIdeaMessage(tr("exported"));
+});
+
+// Bonus mini-game unlocked only after a perfect 5/5 quiz result.
+const canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
+let gameActive=false,gameFrame=0,gameScore=0,gameLives=3,playerX=canvas.width/2,objects=[],gameAnim=null,moveDir=0;
+let bestScore=0;try{bestScore=Number(localStorage.getItem("ethioExpoGameBest")||0)}catch(e){}
+document.getElementById("gameBest").textContent=bestScore;
+function resetGameUI(){stopGame();gameScore=0;gameLives=3;gameFrame=0;playerX=canvas.width/2;objects=[];document.getElementById("gameScore").textContent="0";document.getElementById("gameLives").textContent="3";document.getElementById("gameStatus").textContent=tr("gameReady");document.getElementById("startGame").textContent=tr("startGame");drawGame();}
+function startGame(){stopGame();gameActive=true;gameScore=0;gameLives=3;gameFrame=0;playerX=canvas.width/2;objects=[];moveDir=0;document.getElementById("gameScore").textContent="0";document.getElementById("gameLives").textContent="3";document.getElementById("gameStatus").textContent=tr("gameRunning");loopGame();}
+function stopGame(){gameActive=false;if(gameAnim!==null){cancelAnimationFrame(gameAnim);gameAnim=null;}}
+function drawGame(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#071426";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#102a28";ctx.fillRect(0,0,canvas.width,canvas.height);
+ // Soft green ground stripes make the game feel like an environmental clean-up challenge.
+ for(let i=0;i<12;i++){ctx.fillStyle="rgba(63,180,120,.12)";ctx.fillRect(0,i*44,canvas.width,22);}
+ ctx.fillStyle="#24d6c4";ctx.beginPath();ctx.roundRect(playerX-38,canvas.height-48,76,22,8);ctx.fill();ctx.fillStyle="#d6fff9";ctx.fillRect(playerX-28,canvas.height-53,56,7);
+ objects.forEach(o=>{ctx.font="28px Arial";ctx.textAlign="center";ctx.fillText(o.type==="recycle"?o.icon:"🗑️",o.x,o.y);});
+}
+function loopGame(){
+ if(!gameActive)return;gameFrame++;
+ if(moveDir!==0)playerX=Math.max(42,Math.min(canvas.width-42,playerX+moveDir*6));
+ if(gameFrame%38===0){const good=Math.random()<.72;const items=["♻️","📄","🥫","🍾"];objects.push({x:30+Math.random()*(canvas.width-60),y:-10,speed:2+Math.random()*2+(gameScore*.025),type:good?"recycle":"trash",icon:items[Math.floor(Math.random()*items.length)]});}
+ objects.forEach(o=>{o.y+=o.speed;if(!o.hit&&o.y>canvas.height-66&&o.y<canvas.height-20&&Math.abs(o.x-playerX)<46){o.hit=true;if(o.type==="recycle"){gameScore++;document.getElementById("gameScore").textContent=gameScore;}else{gameLives--;document.getElementById("gameLives").textContent=gameLives;}}});
+ objects=objects.filter(o=>o.y<canvas.height+20&&!o.hit);drawGame();
+ if(gameLives<=0||gameScore>=20){stopGame();const won=gameScore>=20;document.getElementById("gameStatus").textContent=won?tr("gameWon"):tr("gameOver");document.getElementById("startGame").textContent=lang==="am"?"↻ እንደገና ጀምር":"↻ Play again";if(gameScore>bestScore){bestScore=gameScore;try{localStorage.setItem("ethioExpoGameBest",String(bestScore))}catch(e){}document.getElementById("gameBest").textContent=bestScore;}return;}
+ gameAnim=requestAnimationFrame(loopGame);
+}
+document.getElementById("startGame").addEventListener("click",startGame);
+document.getElementById("leftBtn").addEventListener("pointerdown",()=>moveDir=-1);
+document.getElementById("rightBtn").addEventListener("pointerdown",()=>moveDir=1);
+["leftBtn","rightBtn"].forEach(id=>{const b=document.getElementById(id);["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>moveDir=0));});
+document.addEventListener("keydown",e=>{if(!document.getElementById("game").classList.contains("active"))return;if(e.key==="ArrowLeft"){moveDir=-1;e.preventDefault()}if(e.key==="ArrowRight"){moveDir=1;e.preventDefault()}});
+document.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight")moveDir=0;});
+resetGameUI();
+
+updateSolar();updateWater();updateFarm();updateRecycle();renderQuestion();renderIdeas();refreshTeacherLabels();renderTeacherList();
+
+
+// Offline Book Library: files are kept in this browser using IndexedDB.
+const BOOK_DB_NAME = "ethioIdeasBookLibrary";
+let bookDb = null;
+function openBookDb(){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB){reject(new Error("This browser does not support offline book storage."));return;}
+    const request=indexedDB.open(BOOK_DB_NAME,1);
+    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("books"))db.createObjectStore("books",{keyPath:"id",autoIncrement:true});};
+    request.onsuccess=()=>{bookDb=request.result;resolve(bookDb);};
+    request.onerror=()=>reject(request.error||new Error("Could not open the book library."));
+  });
+}
+function bookMessage(msg){const el=document.getElementById("bookMessage");el.hidden=false;el.textContent=msg;}
+function getAllBooks(){return new Promise((resolve,reject)=>{const req=bookDb.transaction("books","readonly").objectStore("books").getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});}
+function renderBooks(){
+  const list=document.getElementById("booksList");
+  if(!bookDb){list.innerHTML='<p class="small">Book storage is not ready in this browser.</p>';return;}
+  getAllBooks().then(books=>{
+    list.innerHTML="";
+    if(!books.length){const p=document.createElement("p");p.className="small";p.textContent="No books yet. Add your first book above. / ገና መጽሐፍ አልተጨመረም።";list.appendChild(p);return;}
+    books.sort((a,b)=>b.added-a.added).forEach(book=>{
+      const card=document.createElement("article");card.className="card";
+      const icon=document.createElement("div");icon.className="icon";icon.textContent="📘";
+      const h=document.createElement("h3");h.textContent=book.title;
+      const meta=document.createElement("p");meta.className="small";meta.textContent=book.name+" • "+Math.max(1,Math.round(book.size/1024))+" KB";
+      const open=document.createElement("button");open.className="btn btn-primary";open.textContent="Open / ክፈት";
+      open.addEventListener("click",()=>{const url=URL.createObjectURL(book.file);const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);});
+      const del=document.createElement("button");del.className="btn btn-secondary";del.textContent="Delete / ሰርዝ";
+      del.addEventListener("click",()=>{if(!confirm("Delete this book from this device? / ይህን መጽሐፍ ከመሣሪያው ይሰርዙ?"))return;const req=bookDb.transaction("books","readwrite").objectStore("books").delete(book.id);req.onsuccess=()=>{bookMessage("Book deleted. / መጽሐፉ ተሰርዟል።");renderBooks();};});
+      const actions=document.createElement("div");actions.className="actions";actions.append(open,del);card.append(icon,h,meta,actions);list.appendChild(card);
+    });
+  }).catch(()=>{list.innerHTML='<p class="small">Could not load saved books.</p>';});
+}
+document.getElementById("addBookBtn").addEventListener("click",()=>{
+  const title=document.getElementById("bookTitle").value.trim();
+  const input=document.getElementById("bookFile");const file=input.files&&input.files[0];
+  if(!title||!file){bookMessage("Enter a title and choose a book file first. / እባክዎ ርዕስ ያስገቡና ፋይል ይምረጡ።");return;}
+  if(file.size>30*1024*1024){bookMessage("Please choose a file smaller than 30 MB. / ከ30 MB ያነሰ ፋይል ይምረጡ።");return;}
+  if(!bookDb){bookMessage("Book storage is unavailable. Try opening this page in Chrome. / በChrome አሳሽ ይክፈቱ።");return;}
+  const tx=bookDb.transaction("books","readwrite");tx.objectStore("books").add({title,name:file.name,size:file.size,type:file.type,file,added:Date.now()});
+  tx.oncomplete=()=>{document.getElementById("bookTitle").value="";input.value="";bookMessage("Book added and saved on this device! / መጽሐፉ ተጨምሮ በዚህ መሣሪያ ተቀምጧል!");renderBooks();};
+  tx.onerror=()=>bookMessage("Could not save this file. Your browser may be out of storage space.");
+});
+openBookDb().then(renderBooks).catch(()=>{document.getElementById("booksList").innerHTML='<p class="small">Offline book storage is not supported here. Please open the HTML file in Chrome.</p>';});
+
+</script>
+</body>
+</html>
